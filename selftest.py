@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline-Selbsttest: Tool-Funktionen und Agenten-Schleife mit Mock-LLM."""
+"""Computer (Minimal CLI Agent Harness) – Offline-Selbsttest mit Mock-LLM."""
 
 from __future__ import annotations
 

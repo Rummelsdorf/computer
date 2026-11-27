@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""computer <Satz> -> agent.py --base-url ... --model ... -p "<Satz>".
+"""Computer (Minimal CLI Agent Harness) – Wrapper-Befehl.
+
+computer <Satz> -> agent.py --base-url ... --model ... -p "<Satz>".
 
 Der komplette Text nach `computer` wird als einziges Prompt-Argument an
 den Harness übergeben. Alle weiteren Flags kommen aus der Config.
@@ -17,7 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 CONFIG_PATH = Path.home() / ".config" / "computer" / "config.json"
-AGENT = Path.home() / ".local" / "share" / "termux-agent" / "agent.py"
+AGENT = Path.home() / ".local" / "share" / "computer" / "agent.py"
 
 FLAG_MAP = (
     ("api_key", "--api-key"),

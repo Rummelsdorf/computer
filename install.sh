@@ -1,10 +1,10 @@
 #!/bin/sh
-# Installiert den minimalen Harness nach ~/.local/share/termux-agent
+# Computer (Minimal CLI Agent Harness) – Installation nach ~/.local/share/computer
 # und den Befehl "computer" nach ~/.local/bin.
 set -eu
 
 SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-DST="$HOME/.local/share/termux-agent"
+DST="$HOME/.local/share/computer"
 BIN="$HOME/.local/bin"
 FILES="agent.py llm.py tools.py configure.py computer.py computer computer.cmd selftest.py README.md config.example.json"
 
@@ -38,7 +38,7 @@ case ":$PATH:" in
         for rc in $RCS; do
             if ! grep -Fq "$MARKER" "$rc" 2>/dev/null; then
                 cp "$rc" "$rc.bak"
-                printf '\n# termux-agent computer\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$rc"
+                printf '\n# Computer (Minimal CLI Agent Harness)\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$rc"
                 echo "PATH-Eintrag ergänzt in $rc (Backup: $rc.bak)"
             fi
         done

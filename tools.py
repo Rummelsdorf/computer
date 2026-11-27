@@ -1,4 +1,4 @@
-"""Werkzeuge für den minimalen Agenten-Harness.
+"""Computer (Minimal CLI Agent Harness) – Werkzeuge des Harness.
 
 Jede Methode gibt einen String zurück und kann damit direkt als `tool`-Nachricht
 an eine OpenAI-kompatible API gesendet werden.
@@ -266,7 +266,7 @@ class Toolkit:
         request = urllib.request.Request(
             url,
             headers={
-                "User-Agent": "Mozilla/5.0 (compatible; termux-agent/1.0)",
+                "User-Agent": "Mozilla/5.0 (compatible; computer/1.0)",
                 "Accept": "text/html,text/plain,application/json,*/*",
             },
         )
@@ -306,7 +306,7 @@ class Toolkit:
         )
         url = "https://en.wikipedia.org/w/api.php?" + params
         request = urllib.request.Request(
-            url, headers={"User-Agent": "termux-agent/1.0 (Wikipedia-Suche)"}
+            url, headers={"User-Agent": "computer/1.0 (Wikipedia-Suche)"}
         )
         try:
             with urllib.request.urlopen(request, timeout=self.web_timeout) as response:

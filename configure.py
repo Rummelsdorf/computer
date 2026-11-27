@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lokale LLM-Server entdecken und die computer-Konfiguration schreiben."""
+"""Computer (Minimal CLI Agent Harness) – LLM-Server und Modell konfigurieren."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ CANDIDATES = [
     "http://127.0.0.1:8000/v1",   # vLLM
 ]
 CONFIG_PATH = Path.home() / ".config" / "computer" / "config.json"
-HARNESS_CONFIG = Path.home() / ".local" / "share" / "termux-agent" / "config.json"
+HARNESS_CONFIG = Path.home() / ".local" / "share" / "computer" / "config.json"
 PREFERRED = ("functioncall", "tool", "agent", "qwen3.5")
 
 DEFAULTS: dict[str, Any] = {

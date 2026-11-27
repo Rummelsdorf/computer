@@ -1,6 +1,6 @@
-# termux-agent
+# Computer (Minimal CLI Agent Harness)
 
-Minimaler Agenten-Harness für Android/Termux mit lokalem LLM.
+Computer (Minimal CLI Agent Harness) – minimaler Agenten-Harness für Android/Termux mit lokalem LLM.
 Nur Python-Standardbibliothek – kein `pip install` nötig.
 
 ## Voraussetzungen
@@ -25,7 +25,7 @@ Der Harness nutzt standardmäßig `http://127.0.0.1:8080/v1`.
 ## Einrichtung
 
 ```sh
-cd ~/termux-agent
+cd ~/computer
 cp config.example.json config.json
 # config.json anpassen: base_url und model
 python agent.py
@@ -82,16 +82,16 @@ Reihenfolge der Einstellungen: CLI-Argument > Umgebungsvariable > `config.json` 
 
 ## Als einzelne Datei / Binary?
 
-`sh build.sh` erzeugt `termux-agent.pyz` – eine einzelne ausführbare Datei mit
+`sh build.sh` erzeugt `computer.pyz` – eine einzelne ausführbare Datei mit
 dem gesamten Code. Das ist **keine kompilierte Binary und nicht schneller**, aber
 praktisch für die Verteilung:
 
 ```sh
 sh build.sh
-./termux-agent.pyz -p "Was liegt hier?"
+./computer.pyz -p "Was liegt hier?"
 ```
 
-Ist Nuitka installiert, baut das Script zusätzlich `termux-agent-native` als
+Ist Nuitka installiert, baut das Script zusätzlich `computer-native` als
 echte Binary. Das braucht auf Termux `pkg install clang cmake make` und
 `python3 -m pip install nuitka`; der Build ist auf dem Handy langsam und nicht
 immer problemlos (Bionic/Android). Die `.pyz`-Variante ist die robuste Wahl.
@@ -104,7 +104,7 @@ Nennenswert optimieren kann man höchstens die Kontextgröße des Modells oder
 
 ## Install-Skript und `computer`
 
-`install.sh` kopiert den Harness nach `~/.local/share/termux-agent`, legt
+`install.sh` kopiert den Harness nach `~/.local/share/computer`, legt
 `~/.local/bin/computer` an, ergänzt den PATH in `.bashrc`/`.profile` (mit Backup)
 und fragt interaktiv nach Server und Modell:
 
@@ -132,7 +132,7 @@ computer ich brauche ein skript das alle .txt-Dateien zählt
 `agent.py -p`; alle anderen Flags stammen aus
 `~/.config/computer/config.json`. Ist der LLM-Server nicht erreichbar, gibt es
 einen klaren Fehler mit Start-Hinweis statt eines Python-Tracebacks. Mit
-`python3 ~/.local/share/termux-agent/configure.py` kannst du Server/Modell später
+`python3 ~/.local/share/computer/configure.py` kannst du Server/Modell später
 neu wählen. Das gleiche Config-File nutzt auch der Windows-Shim `computer.cmd`.
 
 ## Kleine Modelle, Zeit und Token-Rate
@@ -194,7 +194,7 @@ Läuft ebenfalls, da nur die Standardbibliothek genutzt wird. Unterschiede:
 
 - Start mit `py -3 agent.py` statt `./agent.py`; Shebang-Zeilen ignoriert Windows.
 - `build.sh` nicht in `cmd` nutzbar – stattdessen `build.bat` ausführen.
-- Die `.pyz` mit `py -3 termux-agent.pyz` starten (Doppelklick hängt von der
+- Die `.pyz` mit `py -3 computer.pyz` starten (Doppelklick hängt von der
   Dateizuordnung ab).
 - `run_cmd` nutzt standardmäßig `cmd.exe`. Mit `--shell powershell` (oder
   `"shell": "powershell"` in `config.json`) wird PowerShell verwendet.
@@ -203,9 +203,9 @@ Läuft ebenfalls, da nur die Standardbibliothek genutzt wird. Unterschiede:
 - Bei Umlauten in der Kommandoausgabe `set PYTHONUTF8=1` setzen oder
   PowerShell 7 (`pwsh`) verwenden. Die Ausgabe wird automatisch nach UTF-8,
   UTF-16 (BOM) oder der System-Codepage dekodiert.
-- Für den `computer`-Befehl: Harness nach `%USERPROFILE%\.local\share\termux-agent`
+- Für den `computer`-Befehl: Harness nach `%USERPROFILE%\.local\share\computer`
   kopieren, `computer.cmd` in ein PATH-Verzeichnis legen und
-  `py -3 %USERPROFILE%\.local\share\termux-agent\configure.py` ausführen.
+  `py -3 %USERPROFILE%\.local\share\computer\configure.py` ausführen.
   Danach: `computer ich brauche ein skript das ...`
 
 ## Test

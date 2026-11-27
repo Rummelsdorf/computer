@@ -1,4 +1,4 @@
-"""Minimaler OpenAI-kompatibler Chat-Client (nur Standardbibliothek).
+"""Computer (Minimal CLI Agent Harness) – OpenAI-kompatibler Chat-Client.
 
 Unterstützt normale Antworten und SSE-Streaming inkl. reasoning_content.
 """

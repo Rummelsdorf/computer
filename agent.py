@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimaler Agenten-Harness für Termux/Android – nur Standardbibliothek.
+"""Computer (Minimal CLI Agent Harness) – minimaler Agenten-Harness für Termux/Android.
 
 Läuft gegen jede OpenAI-kompatible /v1/chat/completions-URL.
 """
@@ -393,7 +393,7 @@ def main() -> None:
         config["shell"] or None,
     )
     print(
-        f"[{stamp()}] Harness gestartet | {llm.endpoint} | Modell: {config['model']} "
+        f"[{stamp()}] Computer gestartet | {llm.endpoint} | Modell: {config['model']} "
         f"| cwd: {tools.workdir} | modus: {config['mode']}",
         file=sys.stderr,
     )
