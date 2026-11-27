@@ -1,0 +1,3 @@
+#!/bin/sh
+# POSIX-Shim für den computer-Befehl (von install.sh nach ~/.local/bin kopiert).
+exec python3 "$HOME/.local/share/termux-agent/computer.py" "$@"

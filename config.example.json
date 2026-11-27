@@ -1,0 +1,19 @@
+{
+  "base_url": "http://127.0.0.1:8080/v1",
+  "model": "local-model",
+  "api_key": "",
+  "workdir": ".",
+  "max_steps": 20,
+  "timeout": 600,
+  "cmd_timeout": 60,
+  "max_output": 20000,
+  "web_timeout": 20,
+  "temperature": 0.2,
+  "shell": "",
+  "mode": "auto",
+  "max_tokens": 512,
+  "thinking": false,
+  "stream": true,
+  "think_min_tokens": 2048,
+  "think_timeout": 1800
+}

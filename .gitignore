@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+termux-agent.pyz
+config.json
+.bak
